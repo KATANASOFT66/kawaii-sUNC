@@ -1,19 +1,28 @@
 --[[
 	Kawaii-sUNC entry point:
 
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/Kaiddd/kawaii-sUNC/main/main.lua"))()
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/KATANASOFT66/kawaii-sUNC/main/main.lua"))()
 
 	An alternative `fetchSource(path) -> source` function may be passed as the first argument
 	(e.g. for offline runs); by default modules are fetched from the GitHub repository.
-	All modules are downloaded concurrently, then compiled in a fixed order: metadata, the test
-	factories, program, runtime.
+	Portable mode loads one module. Dedicated mode downloads the original modules concurrently,
+	then compiles them in a fixed order: metadata, test factories, program, runtime.
 ]]
 
-local BASE_URL = "https://raw.githubusercontent.com/Kaiddd/kawaii-sUNC/main/"
+local BASE_URL = "https://raw.githubusercontent.com/KATANASOFT66/kawaii-sUNC/main/"
 local MAX_CONCURRENT_DOWNLOADS = 16
 
 local fetchSource = (...) or function(path)
 	return game:HttpGet(BASE_URL .. path)
+end
+
+-- The portable runner does not need the dedicated place or the original runtime.
+-- Set getgenv().sUNCMode = "dedicated" to opt into the original server-backed suite.
+local modeEnvironment = type(getgenv) == "function" and getgenv() or {}
+if modeEnvironment.sUNCMode ~= "dedicated" then
+	local source = fetchSource("src/portable.lua")
+	local runner, err = loadstring(source, "@src/portable.lua")
+	return assert(runner, err)()
 end
 
 -- Test modules, in the order the program runs them.
