@@ -29,6 +29,13 @@ scripts, or fixtures, and it does not produce an official result link. APIs not
 listed in the output are untested, not passed or failed. The percentage and
 result from the dedicated suite are not comparable to this mode.
 
+## Self-hosted test place
+
+To make your own small place with server-side interaction fixtures, see
+[`game/README.md`](game/README.md). Set `sUNCMode = "game"` there to run the
+portable checks plus the two self-hosted server-observed interaction checks.
+This is an independent protocol, not a recreation of the dedicated suite.
+
 ## Original dedicated-place suite
 
 Join the [sUNC test place](https://www.roblox.com/games/90441122676618/roblox-be-like-yo-ima-need-your-face-and-stuff), then run the checkout's `main.lua` with:
@@ -53,6 +60,7 @@ that dedicated environment; this fork's portable mode makes no such claim.
 ## Development checks
 
 With the [Luau CLI](https://github.com/luau-lang/luau) installed, run
-`LUAU=/path/to/luau python3 tests/test_portable.py` to exercise the portable
-runner and default entry point using mocked APIs. This is not a substitute for
+`LUAU=/path/to/luau python3 tests/test_portable.py` and
+`LUAU=/path/to/luau python3 tests/test_game.py` to exercise the runners,
+self-hosted server logic, and entry point using mocked APIs. This is not a substitute for
 testing in a real Roblox client and executor.

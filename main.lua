@@ -17,12 +17,18 @@ local fetchSource = (...) or function(path)
 end
 
 -- The portable runner does not need the dedicated place or the original runtime.
--- Set getgenv().sUNCMode = "dedicated" to opt into the original server-backed suite.
+-- Set sUNCMode to "game" for our fixtures or "dedicated" for the original suite.
 local modeEnvironment = type(getgenv) == "function" and getgenv() or {}
 if modeEnvironment.sUNCMode ~= "dedicated" then
 	local source = fetchSource("src/portable.lua")
 	local runner, err = loadstring(source, "@src/portable.lua")
-	return assert(runner, err)()
+	local results = assert(runner, err)()
+	if modeEnvironment.sUNCMode == "game" then
+		local gameSource = fetchSource("src/game-tests.lua")
+		local gameRunner, gameError = loadstring(gameSource, "@src/game-tests.lua")
+		results.gameTests = assert(gameRunner, gameError)()
+	end
+	return results
 end
 
 -- Test modules, in the order the program runs them.
