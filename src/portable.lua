@@ -174,5 +174,5 @@ check("Drawing.new", function()
 end)
 
 print(string.format("Any-game checks: %d passed, %d failed, %d skipped (missing APIs).", results.passed, results.failed, results.skipped))
-print("Dedicated-place/server checks and other unlisted APIs were not tested; this is not an official sUNC score.")
+print("Dedicated-place checks and other unlisted APIs were not tested; this is not an official sUNC score.")
 return results
